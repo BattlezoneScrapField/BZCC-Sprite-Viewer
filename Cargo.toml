@@ -1,0 +1,52 @@
+[package]
+name = "bzcc-sprite-viewer"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Shows and changes the sprites of Battlezone: Combat Commander."
+repository = "https://github.com/vacterro/BZCC-Sprite-Viewer"
+publish = false
+
+[[bin]]
+name = "BZCC_Sprite_Viewer"
+path = "src/main.rs"
+
+[dependencies]
+bcdec_rs = "0.2"
+image = { version = "0.25", default-features = false, features = ["bmp", "png", "tga"] }
+
+[dependencies.windows-sys]
+version = "0.61"
+features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_DataExchange",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2

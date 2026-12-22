@@ -1,82 +1,95 @@
 <div align="center">
 
+<img src="assets/icon.png" width="96" height="96" alt="">
+
 # BZCC Sprite Viewer
 
-**Inspect, adjust, export, and edit Battlezone-style `sprite.txt` texture entries from one compact desktop tool.**
+**See and change the crosshairs, numbers and marks of Battlezone: Combat Commander.**
 
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white)
-![UI](https://img.shields.io/badge/UI-Tkinter-6B5A2B?style=flat-square)
-![Images](https://img.shields.io/badge/images-Pillow-D4B86A?style=flat-square)
-![Game](https://img.shields.io/badge/game-BZCC-332E22?style=flat-square)
+[![Build](https://github.com/vacterro/BZCC-Sprite-Viewer/actions/workflows/release.yml/badge.svg)](https://github.com/vacterro/BZCC-Sprite-Viewer/actions/workflows/release.yml)
 
-<img width="1100" alt="BZCC Sprite Viewer main interface" src="https://github.com/user-attachments/assets/f8941d3d-f845-4f68-bbc9-c3a0072b9f53" />
+### [Download BZCC_Sprite_Viewer.exe](https://github.com/vacterro/BZCC-Sprite-Viewer/releases/latest/download/BZCC_Sprite_Viewer.exe)
+
+Windows 10 and 11, 64-bit. One file, nothing to install.
+
+![The window: a list of sheets, a sheet with its frames, the numbers of one frame](assets/window-en.png)
 
 </div>
 
-## What it does
+## What it is for
 
-BZCC Sprite Viewer reads sprite-table entries from `sprite.txt`, resolves their referenced texture files, and gives you a visual workspace for inspecting and editing the resulting crops.
+The game cuts its crosshairs, HUD numbers and marks out of a few pictures. A table says
+where each one lies. This program finds the game, shows every picture with its frames, and
+lets you
 
-It is useful when a sprite definition is technically valid but painful to reason about from coordinates alone.
+- **look**: click a frame on the sheet or type a name to search;
+- **save** one sprite, all of them, or a whole sheet as PNG, TGA or BMP;
+- **change** a frame with the mouse or by its numbers, and try it in the game.
 
-## Quick start
+## Changing a sprite
 
-Requirements: **Windows**, **Python 3**, and Pillow.
+1. Choose a sprite and drag its frame or the sides of it. The numbers below can be typed too.
+2. Press **Put it into the game**.
+3. Start the game again.
+
+**Take it out** brings the game's own sprites back.
+
+![The crosshair of the machine gun before and after](assets/in-game.png)
+
+*The crosshair of the machine gun, before and after its frame was moved.*
+
+Windows may warn about an unknown publisher the first time, because the file has no paid
+certificate: **More info → Run anyway**.
+
+| | |
+| --- | --- |
+| **U V** | left top corner of the frame |
+| **W H** | its size, and the size of the sprite in the game |
+| **TW TH** | size of the whole sheet in the same units; the picture itself may be bigger |
+| **Flags** | how the game mixes the sprite with the picture |
+| **Brightness … Invert** | colours of the pictures you save; the game keeps its own |
+
+`Ctrl+Z` takes a change back, `Ctrl+C` copies the picture and its name, `F5` reads the
+picture again after you have painted in it, arrows go through the list.
+
+## Is it safe
+
+The files of the game are never changed. The new table goes into a folder of its own,
+`Documents\My Games\Battlezone Combat Commander\addon\BZCC Sprite Viewer`, which the game
+reads first. If another folder in `addon` already has a `sprite.stb`, the program says which
+one and does nothing, because the game does not take a name twice.
+
+## For authors of mods
+
+Drop the folder of a mod on the window, or open its table. **Save the table…** writes
+
+- `sprite.stb`, which the game reads;
+- `sprite.txt`, which people read. Only the changed numbers change in it: columns and
+  comments stay.
+
+One becomes the other: open one and save the other.
+
+## Building it
+
+Needs [Rust](https://rustup.rs) and the C++ build tools of Visual Studio.
 
 ```powershell
-pip install Pillow
-python BZCC_SpriteViewer.py
+./build.ps1        # makes BZCC_Sprite_Viewer.exe
+cargo test
 ```
 
-The bundled `texconv.exe` is used when DDS conversion is required; its licence is recorded in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+To release: write the new version into `Cargo.toml` and `CHANGELOG.md`, and push to `main`.
+The program is built, tested and released by itself.
 
-## Highlights
+| Path | |
+| --- | --- |
+| `src/table.rs` | `sprite.stb` and `sprite.txt`, read and written |
+| `src/picture.rs` | DDS and other pictures, and frames cut out of them |
+| `src/colours.rs` | brightness, hue and the rest |
+| `src/game.rs` | into the game and out again |
+| `src/ui/` | the window |
 
-- compact sprite tree plus two-column property editor;
-- recursive texture resolution from sprite-table entries;
-- live adjustment preview;
-- raw-crop save and adjusted export as separate actions;
-- batch export for visible sprites or the current file group;
-- save a modified sprite-table copy instead of silently rewriting the source;
-- modified-entry highlighting;
-- image-size and zoom information in the UI;
-- Windows clipboard integration with a safe temp-file fallback;
-- persistent configuration in `sprite_viewer_config.json`.
-
-## Repository
-
-| Path | Purpose |
-|---|---|
-| `BZCC_SpriteViewer.py` | current viewer/editor |
-| `BZCC_SpriteViewer_01.py` | retained alternate/older implementation |
-| `sprite_viewer_config.json` | persisted viewer configuration |
-| `build_exe.py` | executable build helper |
-| `texconv.exe` | DDS conversion backend |
-
-## Screenshots
-
-<details>
-<summary><b>Open interface gallery</b></summary>
-
-<br>
-
-<table>
-<tr>
-<td width="50%"><img alt="Sprite Viewer interface view 2" src="https://github.com/user-attachments/assets/59316efa-fd81-4f63-9e2b-db40ce710be8" /></td>
-<td width="50%"><img alt="Sprite Viewer interface view 3" src="https://github.com/user-attachments/assets/90071c43-cf4a-4cf1-85fc-53710f63433d" /></td>
-</tr>
-<tr>
-<td width="50%"><img alt="Sprite Viewer interface view 4" src="https://github.com/user-attachments/assets/9cae44a9-3712-4fdf-8ef9-7baaded226c5" /></td>
-<td width="50%"><img alt="Sprite Viewer interface view 5" src="https://github.com/user-attachments/assets/98f40f6b-ec63-4721-bf1c-6dc62e7150bf" /></td>
-</tr>
-<tr>
-<td width="50%"><img alt="Sprite Viewer interface view 6" src="https://github.com/user-attachments/assets/43b2725b-2e1e-464c-8674-484735f4cc9a" /></td>
-<td width="50%"><img alt="Sprite Viewer interface view 7" src="https://github.com/user-attachments/assets/a7974bd3-7f22-4937-a14a-5dfd891d9e3f" /></td>
-</tr>
-</table>
-
-</details>
-
+It contains Rust libraries: [third-party notices](THIRD-PARTY-NOTICES.md).
 
 ## Project network
 
